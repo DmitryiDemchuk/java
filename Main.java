@@ -1,0 +1,10 @@
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Инкапсуляция: баскетбольное табло");
+        BasketballScoreboard.runExample();
+
+        System.out.println();
+        System.out.println("Наследование: игроки баскетбольной команды");
+        BasketballPlayers.runExample();
+    }
+}
