@@ -6,5 +6,9 @@ public class Main {
         System.out.println();
         System.out.println("Наследование: игроки баскетбольной команды");
         BasketballPlayers.runExample();
+
+        System.out.println();
+        System.out.println("Полиморфизм: тактики защиты");
+        BasketballDefense.runExample();
     }
 }
