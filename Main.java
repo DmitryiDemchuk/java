@@ -1,3 +1,5 @@
+import zoo.Zoo;
+
 public class Main {
     public static void main(String[] args) {
         System.out.println("Инкапсуляция: баскетбольное табло");
@@ -14,5 +16,9 @@ public class Main {
         System.out.println();
         System.out.println("Композиция и агрегация: баскетбольный матч");
         BasketballMatch.runExample();
+
+        System.out.println();
+        System.out.println("Иерархия классов: зоопарк");
+        Zoo.runExample();
     }
 }
