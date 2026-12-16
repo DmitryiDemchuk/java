@@ -1,4 +1,4 @@
-import zoo.Zoo;
+package oop;
 
 public class Main {
     public static void main(String[] args) {
@@ -16,9 +16,5 @@ public class Main {
         System.out.println();
         System.out.println("Композиция и агрегация: баскетбольный матч");
         BasketballMatch.runExample();
-
-        System.out.println();
-        System.out.println("Иерархия классов: зоопарк");
-        Zoo.runExample();
     }
 }

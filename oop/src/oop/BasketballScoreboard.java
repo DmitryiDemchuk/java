@@ -8,6 +8,8 @@
  * Избыточная инкапсуляция усложняет код, когда ограничения не защищают
  * полезных правил.
  */
+package oop;
+
 public class BasketballScoreboard {
     private int score;
 

@@ -8,6 +8,8 @@
  * подклассы привязывают позицию к типу объекта. При смене позиции
  * пришлось бы создавать новый объект и переносить данные игрока.
  */
+package oop;
+
 public class BasketballPlayers {
     private abstract static class Player {
         private final String name;
