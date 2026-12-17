@@ -6,7 +6,7 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         try (Scanner scanner = new Scanner(System.in)) {
-            System.out.println("Введите целые числа через пробел и нажмите Enter:");
+            System.out.println("Целые числа через пробел:");
             if (!scanner.hasNextLine()) {
                 return;
             }
@@ -18,9 +18,9 @@ public class Main {
             }
 
             bubbleSort(numbers);
-            System.out.println("Отсортированный массив: " + Arrays.toString(numbers));
+            System.out.println(Arrays.toString(numbers));
         } catch (NumberFormatException exception) {
-            System.out.println("Введите хотя бы одно целое число в диапазоне от -2147483648 до 2147483647.");
+            System.out.println("Неверный ввод.");
         }
     }
 
