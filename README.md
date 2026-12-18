@@ -21,4 +21,21 @@
 
 ## bubble-sort
 
-8. Сортировка пузырьком - [bubblesort.Main](bubble-sort/src/bubblesort/Main.java). В консоли Run введите целые числа через пробел, например `5 -2 9 5 0`.
+8. Сортировка пузырьком - [bubblesort.Main](bubble-sort/src/bubblesort/Main.java)
+
+## leap-year
+
+9. Високосный год - [leapyear.Main](leap-year/src/leapyear/Main.java)
+
+## card-deck
+
+10. Колода карт - [Deck.java](card-deck/src/carddeck/Deck.java), [carddeck.Main](card-deck/src/carddeck/Main.java)
+
+## text-compression
+
+11. Сжатие и восстановление текстовых файлов - [Main.java](text-compression/src/Main.java). Запускать из корня проекта или из папки `text-compression`.
+
+Чтобы проверить сжатие, внесите изменения в [compression-input.txt](text-compression/compression-input.txt), посмотрите результат в [compression-output.txt](text-compression/compression-output.txt).
+
+Чтобы проверить восстановление, внесите изменения в [recovery-input.txt](text-compression/recovery-input.txt),посмотрите результат в [recovery-output.txt](text-compression/recovery-output.txt).
+
