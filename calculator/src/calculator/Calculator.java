@@ -5,7 +5,7 @@ import java.math.MathContext;
 import java.util.Scanner;
 
 public class Calculator {
-    private static BigDecimal calculate(String expression) {
+    static BigDecimal calculate(String expression) {
         String[] parts = expression.strip().split("\\s+");
         if (parts.length != 3 || expression.contains("e") || expression.contains("E")) {
             throw new IllegalArgumentException("Неверный формат выражения.");

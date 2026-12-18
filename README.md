@@ -39,3 +39,7 @@
 
 Чтобы проверить восстановление, внесите изменения в [recovery-input.txt](text-compression/recovery-input.txt),посмотрите результат в [recovery-output.txt](text-compression/recovery-output.txt).
 
+## Графический калькулятор
+
+12. Калькулятор на Swing - [calculator.SwingCalculator](calculator/src/calculator/SwingCalculator.java). Запустите `SwingCalculator`, введите числа кнопками, выберите операцию и нажмите `=`. Кнопка `C` очищает ввод.
+
