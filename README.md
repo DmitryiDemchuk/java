@@ -41,5 +41,9 @@
 
 ## Графический калькулятор
 
-12. Калькулятор на Swing - [calculator.SwingCalculator](calculator/src/calculator/SwingCalculator.java). Запустите `SwingCalculator`, введите числа кнопками, выберите операцию и нажмите `=`. Кнопка `C` очищает ввод.
+12. Калькулятор на Swing - [calculator.SwingCalculator](calculator/src/calculator/SwingCalculator.java). Запустите `SwingCalculator`.
+
+## text-editor
+
+13. Разработка текстового редактора - [texteditor.Main](text-editor/src/texteditor/Main.java). 
 
