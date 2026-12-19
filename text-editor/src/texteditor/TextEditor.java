@@ -9,6 +9,8 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.util.concurrent.CompletableFuture;
+import java.util.regex.Pattern;
 import javax.swing.AbstractAction;
 import javax.swing.JFileChooser;
 import javax.swing.JFrame;
@@ -19,23 +21,39 @@ import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.KeyStroke;
+import javax.swing.SwingUtilities;
 import javax.swing.filechooser.FileNameExtensionFilter;
+import javax.swing.text.BadLocationException;
+import javax.swing.text.Position;
+import javax.swing.undo.CompoundEdit;
 import javax.swing.undo.UndoManager;
 
 class TextEditor extends JFrame {
+    private static final Pattern COMPLETED_WORD = Pattern.compile(
+            "(?<![\\p{L}\\p{M}\\p{N}_-])([\\p{L}\\p{M}]+)[.,!?;:…»)]* $");
     private final JTextArea textArea = new JTextArea(24, 72);
     private final JFileChooser fileChooser = new JFileChooser();
     private final UndoManager undoManager = new UndoManager();
+    private final SpellChecker spellChecker;
+    private CompoundEdit correctionEdit;
+    private int documentGeneration;
     private Path currentFile;
     private String savedText = "";
 
-    TextEditor() {
+    TextEditor(SpellChecker spellChecker) {
+        this.spellChecker = spellChecker;
         updateTitle();
         textArea.getAccessibleContext().setAccessibleName("Текст документа");
         setContentPane(new JScrollPane(textArea));
         fileChooser.setFileFilter(new FileNameExtensionFilter("Текстовые файлы (*.txt)", "txt"));
 
-        textArea.getDocument().addUndoableEditListener(undoManager);
+        textArea.getDocument().addUndoableEditListener(event -> {
+            if (correctionEdit == null) {
+                undoManager.addEdit(event.getEdit());
+            } else {
+                correctionEdit.addEdit(event.getEdit());
+            }
+        });
         textArea.getInputMap().put(KeyStroke.getKeyStroke(KeyEvent.VK_Z, InputEvent.CTRL_DOWN_MASK), "undo");
         textArea.getActionMap().put("undo", new AbstractAction() {
             @Override
@@ -43,6 +61,14 @@ class TextEditor extends JFrame {
                 if (undoManager.canUndo()) {
                     undoManager.undo();
                 }
+            }
+        });
+        textArea.getInputMap().put(KeyStroke.getKeyStroke(' '), "spell-check-space");
+        textArea.getActionMap().put("spell-check-space", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent event) {
+                textArea.replaceSelection(" ");
+                checkWordBeforeCaret();
             }
         });
 
@@ -71,6 +97,62 @@ class TextEditor extends JFrame {
         setLocationRelativeTo(null);
     }
 
+    private void checkWordBeforeCaret() {
+        var document = textArea.getDocument();
+        int end = textArea.getCaretPosition();
+        var lines = document.getDefaultRootElement();
+        int lineStart = lines.getElement(lines.getElementIndex(end)).getStartOffset();
+        try {
+            var wordMatch = COMPLETED_WORD.matcher(document.getText(lineStart, end - lineStart));
+            if (!wordMatch.find()) {
+                return;
+            }
+            String word = wordMatch.group(1);
+            int wordStart = lineStart + wordMatch.start(1);
+            int contextStart = Math.max(0, wordStart - 1);
+            int wordOffset = wordStart - contextStart;
+            Position position = document.createPosition(wordStart);
+            String expectedText = document.getText(contextStart, end - contextStart);
+            int generation = documentGeneration;
+
+            CompletableFuture.supplyAsync(() -> spellChecker.correctionFor(word)).thenAccept(correction -> {
+                if (correction != null) {
+                    SwingUtilities.invokeLater(() ->
+                            applyCorrection(position, expectedText, wordOffset, word.length(), correction, generation));
+                }
+            });
+        } catch (BadLocationException exception) {
+            throw new IllegalStateException(exception);
+        }
+    }
+
+    private void applyCorrection(Position position, String expectedText, int wordOffset, int wordLength,
+                                 String correction, int generation) {
+        if (!isDisplayable() || documentGeneration != generation) {
+            return;
+        }
+        var document = textArea.getDocument();
+        int start = position.getOffset() - wordOffset;
+        try {
+            if (start < 0 || start + expectedText.length() > document.getLength()
+                    || !document.getText(start, expectedText.length()).equals(expectedText)) {
+                return;
+            }
+        } catch (BadLocationException exception) {
+            throw new IllegalStateException(exception);
+        }
+
+        // Undo restores the original word in one step.
+        correctionEdit = new CompoundEdit();
+        try {
+            textArea.replaceRange(correction, position.getOffset(), position.getOffset() + wordLength);
+        } finally {
+            correctionEdit.end();
+            undoManager.addEdit(correctionEdit);
+            correctionEdit = null;
+        }
+    }
+
     private void openFile() {
         if (fileChooser.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) {
             return;
@@ -81,6 +163,7 @@ class TextEditor extends JFrame {
         }
         try {
             String text = Files.readString(selectedFile);
+            documentGeneration++;
             textArea.setText(text);
             undoManager.discardAllEdits();
             textArea.setCaretPosition(0);
