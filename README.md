@@ -51,3 +51,7 @@
 
 14. XML-парсер - [xmlparser.Main](xml-parser/src/xmlparser/Main.java).
 
+## layout-demo
+
+15. Демонстрация работы менеджеров компоновки - [layoutdemo.Main](layout-demo/src/layoutdemo/Main.java). Сузьте окно, чтобы увидеть, как `BorderLayout` меняет ширину центра, а вложенный `FlowLayout` переносит элементы на новые строки.
+
