@@ -47,3 +47,7 @@
 
 13. Разработка текстового редактора - [texteditor.Main](text-editor/src/texteditor/Main.java). 
 
+## xml-parser
+
+14. XML-парсер - [xmlparser.Main](xml-parser/src/xmlparser/Main.java).
+
